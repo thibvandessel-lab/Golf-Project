@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0d3b2c">
+  <meta name="description" content="Golf Group — Profiles, History, Formats & Competition">
+  <title>Golf Group — Club Hub</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="app">
+    <header class="main-header">
+      <button class="nav-toggle" id="nav-toggle" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+      <h1>⛳ Golf Group</h1>
+      <button class="admin-toggle" id="admin-toggle" title="Admin">⚙️</button>
+    </header>
+
+    <nav class="main-nav" id="main-nav">
+      <a href="#profiles" class="nav-link active">Profiles</a>
+      <a href="#history" class="nav-link">History</a>
+      <a href="#formats" class="nav-link">Formats</a>
+      <a href="#game-creator" class="nav-link">Game Creator</a>
+      <a href="#year-competition" class="nav-link">Year Competition</a>
+      <a href="#training" class="nav-link">Training</a>
+    </nav>
+
+    <main class="main-content">
+      <!-- Profiles Page -->
+      <section id="page-profiles" class="page active">
+        <div class="page-header">
+          <h2>Player Profiles</h2>
+          <p class="page-desc">View all members of the golf group</p>
+        </div>
+        <div id="profiles-list" class="profiles-grid"></div>
+      </section>
+
+      <!-- History Page -->
+      <section id="page-history" class="page">
+        <div class="page-header">
+          <h2>History</h2>
+          <p class="page-desc">Yearly competition winners & golf weekend tournaments</p>
+        </div>
+        <section class="history-section">
+          <h3>Yearly Competition</h3>
+          <div id="history-yearly-list" class="history-yearly-list"></div>
+        </section>
+        <section class="history-section">
+          <h3>Golf Weekends</h3>
+          <div id="history-weekends-list" class="history-weekends-list"></div>
+        </section>
+      </section>
+
+      <!-- Formats Page -->
+      <section id="page-formats" class="page">
+        <div class="page-header">
+          <h2>Game Formats</h2>
+          <p class="page-desc">Rules and descriptions of all available formats. <a href="https://sites.google.com/d/1vYcMZBd9r91sH8DOfIYdxDfJEPjsea-U/p/1zFDevYmFJR6FQehEiPAE64T3fwosYZry/edit" target="_blank" rel="noopener">View existing info ↗</a></p>
+        </div>
+        <div id="formats-list" class="formats-list"></div>
+      </section>
+
+      <!-- Game Creator Page -->
+      <section id="page-game-creator" class="page">
+        <div class="page-header">
+          <h2>Game Creator</h2>
+          <p class="page-desc">Two teams (Group 1 vs Group 2). Create matches between them, track points.</p>
+        </div>
+        <div class="game-creator-flow">
+          <div class="creator-step">
+            <h3>1. Select Players</h3>
+            <div id="game-player-select" class="player-checkboxes"></div>
+            <button type="button" class="btn btn-outline" id="game-select-all">Select All</button>
+          </div>
+          <div class="creator-step">
+            <h3>2. Course</h3>
+            <label>Course: <select id="game-course"></select></label>
+          </div>
+          <div class="creator-step">
+            <h3>3. Divide into 2 Teams</h3>
+            <p class="text-muted">Max players per team:
+              <label><input type="radio" name="max-per-team" value="6" checked> 6</label>
+              <label><input type="radio" name="max-per-team" value="8"> 8</label>
+              <label><input type="radio" name="max-per-team" value="10"> 10</label>
+            </p>
+            <div id="game-groups" class="teams-container"></div>
+            <button type="button" class="btn btn-outline" id="auto-divide">Auto Divide</button>
+          </div>
+          <div class="creator-step">
+            <h3>4. Tees & Strokes</h3>
+            <p class="text-muted">Choose tee color per player.</p>
+            <div id="game-tees-strokes" class="tees-strokes-section"></div>
+          </div>
+          <div class="creator-step">
+            <h3>5. Set Up Matches</h3>
+            <p class="text-muted">Matches pit Group 1 vs Group 2. Each match: singles (1v1) or doubles (2v2).</p>
+            <div id="matches-list" class="matches-list"></div>
+            <button type="button" class="btn btn-outline" id="add-match-btn">+ Add Match</button>
+          </div>
+          <div class="creator-step">
+            <h3>6. Extras (all players)</h3>
+            <div class="extras-section">
+              <label><input type="checkbox" id="has-ntp"> Nearest to Pin</label>
+              <label id="ntp-points-wrap" class="hidden">Points: <input type="number" id="ntp-points" min="0" value="1"></label>
+            </div>
+            <div class="extras-section">
+              <label><input type="checkbox" id="has-ld"> Longest Drive</label>
+              <label id="ld-points-wrap" class="hidden">Points: <input type="number" id="ld-points" min="0" value="1"></label>
+            </div>
+            <div id="ntp-winner-edit" class="hidden">
+              <label>NTP Winner: <select id="ntp-winner"></select></label>
+            </div>
+            <div id="ld-winner-edit" class="hidden">
+              <label>LD Winner: <select id="ld-winner"></select></label>
+            </div>
+          </div>
+          <div class="creator-step score-summary" id="score-summary">
+            <h3>Score Summary</h3>
+            <div id="points-display" class="points-display"></div>
+          </div>
+          <button type="button" class="btn btn-primary btn-lg" id="save-game">Save Game</button>
+        </div>
+      </section>
+
+      <!-- Year Competition Page -->
+      <section id="page-year-competition" class="page">
+        <div class="page-header">
+          <h2>Year-Long Competition</h2>
+          <p class="page-desc">Playing days, training points & handicap improvement</p>
+        </div>
+        <div class="year-tabs">
+          <button type="button" class="year-tab active" data-tab="playing">Playing Days</button>
+          <button type="button" class="year-tab" data-tab="rankings">Rankings</button>
+        </div>
+        <div id="year-playing" class="year-panel active">
+          <div id="playing-days-list"></div>
+          <button type="button" class="btn btn-outline" id="add-playing-day">+ Add Playing Day</button>
+        </div>
+        <div id="year-rankings" class="year-panel">
+          <div class="rankings-table-wrap">
+            <table class="data-table" id="year-rankings-table">
+              <thead><tr><th>#</th><th>Player</th><th>Playing Days</th><th>Training</th><th>Handicap</th><th>Total</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <div class="chart-container">
+            <h4>Points Over Time</h4>
+            <canvas id="year-chart"></canvas>
+          </div>
+          <div class="points-per-rank-section">
+            <h4>Points per ranking (editable)</h4>
+            <p class="text-muted">Configure how many points players earn per position on playing days.</p>
+            <div id="points-per-rank-editor" class="points-rank-editor"></div>
+          </div>
+          <div class="points-per-rank-section">
+            <h4>Handicap improvement points</h4>
+            <p class="text-muted">Award points for handicap improvement (manual entry).</p>
+            <div id="handicap-improvement-editor" class="handicap-improvement-editor"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Training Page -->
+      <section id="page-training" class="page">
+        <div class="page-header">
+          <h2>Training & Friendly Play</h2>
+          <p class="page-desc">Log rounds, earn points for practice</p>
+        </div>
+        <div class="training-tabs">
+          <button type="button" class="training-tab active" data-tab="log">Log Round</button>
+          <button type="button" class="training-tab" data-tab="rounds">Logged Rounds</button>
+          <button type="button" class="training-tab" data-tab="points">Points Table</button>
+          <button type="button" class="training-tab" data-tab="evolution">Evolution</button>
+        </div>
+        <div id="training-log" class="training-panel active">
+          <form id="log-round-form" class="log-form">
+            <label>Player: <select id="log-player" required></select></label>
+            <label>Course: <select id="log-course" required></select></label>
+            <label>Date: <input type="date" id="log-date" required></label>
+            <label>Score: <input type="number" id="log-score" min="50" max="150" placeholder="e.g. 89"></label>
+            <label><input type="checkbox" id="log-official"> Official score (EDS)</label>
+            <button type="submit" class="btn btn-primary">Log Round</button>
+          </form>
+        </div>
+        <div id="training-rounds" class="training-panel">
+          <p class="text-muted">All logged rounds. Admin can remove rounds to correct mistakes.</p>
+          <div class="rankings-table-wrap">
+            <table class="data-table" id="training-rounds-table">
+              <thead><tr><th>Player</th><th>Date</th><th>Course</th><th>Score</th><th>Official</th><th>Points</th><th></th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+        <div id="training-points" class="training-panel">
+          <div class="points-table-editable" id="training-points-table"></div>
+        </div>
+        <div id="training-evolution" class="training-panel">
+          <div class="chart-container">
+            <h4>Points Evolution</h4>
+            <canvas id="training-evolution-chart"></canvas>
+          </div>
+          <div class="chart-container">
+            <h4>Distribution of Points Earned</h4>
+            <canvas id="training-distribution-chart"></canvas>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Admin Panel (Slide-over) -->
+  <aside class="admin-panel" id="admin-panel">
+    <div class="admin-header">
+      <h3>Admin Panel</h3>
+      <button type="button" class="admin-close" id="admin-close">✕</button>
+    </div>
+    <div class="admin-section">
+      <h4>Players</h4>
+      <div class="admin-list" id="admin-players-list"></div>
+      <form id="add-player-form" class="admin-form">
+        <input type="text" id="new-player-name" placeholder="Name" required>
+        <input type="number" id="new-player-hcp" placeholder="HCP" min="0" max="54" step="0.1">
+        <button type="submit" class="btn btn-sm">Add</button>
+      </form>
+    </div>
+    <div class="admin-section">
+      <h4>Courses</h4>
+      <div class="admin-list" id="admin-courses-list"></div>
+      <button type="button" class="btn btn-outline btn-sm" id="add-course-btn">+ Add Course</button>
+    </div>
+    <div class="admin-section">
+      <h4>History</h4>
+      <button type="button" class="btn btn-outline btn-sm" id="add-yearly-btn">+ Yearly Competition</button>
+      <button type="button" class="btn btn-outline btn-sm" id="add-weekend-btn">+ Golf Weekend</button>
+    </div>
+    <div class="admin-section">
+      <h4>Data</h4>
+      <div class="admin-actions">
+        <button type="button" class="btn btn-outline btn-sm" id="export-data">Export JSON</button>
+        <label class="btn btn-outline btn-sm file-label">
+          Import JSON <input type="file" id="import-data" accept=".json" hidden>
+        </label>
+      </div>
+    </div>
+  </aside>
+  <div class="admin-overlay" id="admin-overlay"></div>
+
+  <!-- Match Modal -->
+  <dialog id="match-modal">
+    <form id="match-form" method="dialog">
+      <h3>Add / Edit Match</h3>
+      <label>Type: <select id="match-type">
+        <option value="singles">Singles (1v1)</option>
+        <option value="doubles">Doubles (2v2)</option>
+      </select></label>
+      <label>Format: <select id="match-format"></select></label>
+      <label>Points: <input type="number" id="match-points" min="1" value="1"></label>
+      <label>Handicap %: <input type="number" id="match-hcp-pct" min="0" max="100" value="100">%</label>
+      <fieldset class="match-players-fs" id="match-group1-players">
+        <legend>Group 1</legend>
+        <div id="match-g1-singles"></div>
+        <div id="match-g1-doubles" class="hidden"></div>
+      </fieldset>
+      <fieldset class="match-players-fs" id="match-group2-players">
+        <legend>Group 2</legend>
+        <div id="match-g2-singles"></div>
+        <div id="match-g2-doubles" class="hidden"></div>
+      </fieldset>
+      <label>Winner: <select id="match-winner">
+        <option value="">— Unplayed —</option>
+        <option value="1">Group 1</option>
+        <option value="2">Group 2</option>
+      </select></label>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-outline" data-close>Cancel</button>
+        <button type="submit" class="btn btn-primary">Save Match</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Yearly Competition Modal -->
+  <dialog id="yearly-modal">
+    <form id="yearly-form" method="dialog">
+      <h3>Add / Edit Yearly Competition</h3>
+      <label>Year: <input type="number" id="yearly-year" min="2000" max="2100" required></label>
+      <fieldset>
+        <legend>Top 3 players</legend>
+        <label>1st: <select id="yearly-1st"></select></label>
+        <label>2nd: <select id="yearly-2nd"></select></label>
+        <label>3rd: <select id="yearly-3rd"></select></label>
+      </fieldset>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-outline" data-close>Cancel</button>
+        <button type="submit" class="btn btn-primary">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Golf Weekend Modal -->
+  <dialog id="weekend-modal">
+    <form id="weekend-form" method="dialog">
+      <h3>Add / Edit Golf Weekend</h3>
+      <label>Year: <input type="number" id="weekend-year" min="2000" max="2100" required></label>
+      <label>Destination: <input type="text" id="weekend-destination" placeholder="e.g. Eindhoven" required></label>
+      <label>Team 1: <input type="text" id="weekend-team1" placeholder="e.g. Fore-Skins" required></label>
+      <label>Team 2: <input type="text" id="weekend-team2" placeholder="e.g. Tee's & Ace's" required></label>
+      <label>Winning team: <input type="text" id="weekend-winning-team" placeholder="Name of winning team" required></label>
+      <label>Recap: <textarea id="weekend-recap" rows="4" placeholder="Short recap of the weekend..."></textarea></label>
+      <fieldset>
+        <legend>Winning players</legend>
+        <p class="text-muted">Add player names (comma-separated or one per line)</p>
+        <textarea id="weekend-winning-players" rows="3" placeholder="Vervoer, Darch, Thomas, Thib"></textarea>
+      </fieldset>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-outline" data-close>Cancel</button>
+        <button type="submit" class="btn btn-primary">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Course Modal -->
+  <dialog id="course-modal">
+    <form id="course-form" method="dialog">
+      <h3>Add Course</h3>
+      <label>Course name: <input type="text" id="course-name" required></label>
+      <fieldset class="tee-ratings">
+        <legend>Course rating & slope per tee</legend>
+        <div class="tee-row">
+          <strong>White</strong> <label>Rating: <input type="number" id="tee-white-rating" min="50" max="85" step="0.1" placeholder="72.0"></label>
+          <label>Slope: <input type="number" id="tee-white-slope" min="55" max="155" placeholder="128"></label>
+        </div>
+        <div class="tee-row">
+          <strong>Yellow</strong> <label>Rating: <input type="number" id="tee-yellow-rating" min="50" max="85" step="0.1" placeholder="70.5"></label>
+          <label>Slope: <input type="number" id="tee-yellow-slope" min="55" max="155" placeholder="122"></label>
+        </div>
+        <div class="tee-row">
+          <strong>Black</strong> <label>Rating: <input type="number" id="tee-black-rating" min="50" max="85" step="0.1" placeholder="74.2"></label>
+          <label>Slope: <input type="number" id="tee-black-slope" min="55" max="155" placeholder="135"></label>
+        </div>
+      </fieldset>
+      <fieldset class="hole-indexes">
+        <legend>Handicap index per hole (1=hardest, 18=easiest)</legend>
+        <div id="hole-index-inputs"></div>
+      </fieldset>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-outline" data-close>Cancel</button>
+        <button type="submit" class="btn btn-primary">Add Course</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Playing Day Modal -->
+  <dialog id="playing-day-modal">
+    <form id="playing-day-form" method="dialog">
+      <h3>Add / Edit Playing Day</h3>
+      <label>Date: <input type="date" id="pd-date" required></label>
+      <label>Format: <select id="pd-format"></select></label>
+      <label>Course: <select id="pd-course"></select></label>
+      <label>Stroke %: <input type="number" id="pd-stroke-pct" min="0" max="100" value="100">%</label>
+      <div id="pd-pairings" class="pairings-editor"></div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-outline" data-close>Cancel</button>
+        <button type="submit" class="btn btn-primary">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Results Modal (for playing days) -->
+  <dialog id="results-modal">
+    <form id="results-form" method="dialog">
+      <h3>Enter Results</h3>
+      <p class="text-muted" id="results-day-info"></p>
+      <div id="results-score-inputs"></div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-outline" data-close>Cancel</button>
+        <button type="submit" class="btn btn-primary">Save Results</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="data.js"></script>
+  <script src="utils.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
